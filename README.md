@@ -20,6 +20,7 @@
 - Ojos expresivos con pantallas OLED
 - Vibración al ser acariciado
 - Cámara ubicada en la cuerna superior
+- Micrófonos delantero + trasero (INMP441)
 
 ### Modo Vigilancia (cuando no estás en casa)
 - Ronda automática por la casa
@@ -36,14 +37,15 @@
 |-------------------------|-----------------------------------------|
 | Placa principal         | Raspberry Pi 5 (1GB)                    |
 | Control de bajo nivel   | Arduino                                 |
-| Cámara                  | Modular (en la cuerna) - preparada para mejoras |
-| Micrófonos              | Previstos (frontal y/o laterales)       |
+| Cámara                  | Modular (en la cuerna)                  |
+| Micrófonos              | 2× INMP441 (delantero + trasero)        |
 | Motores                 | Con reductora (N20 / 25mm)              |
 | Ruedas                  | 65-70 mm con goma                       |
 | Sensores de obstáculos  | HC-SR04 (frontal + laterales)           |
 | Ojos                    | OLED 0.96" (SSD1306)                    |
 | Vibración               | Motores tipo coin                       |
 | Imanes                  | 6×2 mm N45 (tapa inferior)              |
+| Carga                   | Preparado para docking station          |
 | Impresora 3D            | Anycubic Kobra X                        |
 | Cubierta                | Felpa de varios colores                 |
 
@@ -52,21 +54,20 @@
 ## Estado del proyecto
 
 - [x] Concepto y diseño general
-- [x] Definición de medidas principales
-- [x] Estructura mecánica principal (base + anillos + columnas)
+- [x] Estructura mecánica principal
 - [x] Plataforma de electrónica y caja de batería
-- [x] Tapa superior + cuerna (cámara)
-- [x] Soportes de ojos OLED + placa de la cara
-- [x] Soportes de sensores ultrasónicos
-- [x] Soportes de motores de vibración
+- [x] Tapa superior + cuerna modular
+- [x] Cara + soportes OLED
+- [x] Sensores ultrasónicos
+- [x] Motores de vibración
 - [x] Tapa inferior con imanes
-- [ ] Zona de contactos para base de carga
-- [ ] Soportes de micrófonos
+- [x] Zona de contactos de carga
+- [x] Docking Station
+- [x] Soportes de micrófonos (delantero + trasero)
 - [ ] Impresión de piezas
 - [ ] Montaje electrónico
-- [ ] Programación (visión + control + vigilancia)
+- [ ] Programación
 - [ ] Cubierta de felpa
-- [ ] Base de carga (docking station)
 
 ---
 
@@ -84,10 +85,12 @@ Urdino-robot/
 │   ├── soportes/
 │   ├── cara/
 │   ├── sensores/
-│   └── electronica/
-├── firmware/          # Código Arduino
-├── software/          # Código Raspberry Pi
-├── stl/               # Archivos listos para imprimir
+│   ├── electronica/
+│   ├── audio/
+│   └── docking/
+├── firmware/
+├── software/
+├── stl/
 └── README.md
 ```
 
@@ -95,9 +98,7 @@ Urdino-robot/
 
 ## Licencia
 
-Este proyecto se distribuye bajo licencia **MIT**.
-
----
+MIT License
 
 ## Créditos
 
